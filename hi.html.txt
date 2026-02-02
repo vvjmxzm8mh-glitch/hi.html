@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Just Something I Wanted to Show You ❤️</title>
+
+<!-- WhatsApp preview disguise -->
+<meta property="og:title" content="Remember This? 😊">
+<meta property="og:description" content="I found a picture that made me smile.">
+<meta property="og:image" content="https://i.imgur.com/hevfesE.jpeg">
+<meta name="twitter:card" content="summary_large_image">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.2);
+    max-width: 360px;
+    position: relative;
+}
+
+h1 {
+    color: #e6005c;
+    margin-bottom: 15px;
+}
+
+img {
+    width: 100%;
+    border-radius: 15px;
+    margin: 15px 0;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    position: absolute;
+}
+
+#yesBtn {
+    background: #ff4d6d;
+    color: white;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+#noBtn {
+    background: #ccc;
+    color: #333;
+}
+
+.message {
+    font-size: 18px;
+    color: #e6005c;
+    margin-top: 60px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+    <h1>❤️ Will you be my Valentine? ❤️</h1>
+
+    <img src="https://i.imgur.com/hevfesE.jpeg" alt="Us Together">
+
+    <button id="yesBtn" onclick="yesClicked()">Yes 💕</button>
+    <button id="noBtn" onmouseover="moveNo()">No 😢</button>
+
+    <div class="message" id="msg"></div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const card = document.getElementById("card");
+
+function moveNo() {
+    const maxX = card.clientWidth - noBtn.clientWidth;
+    const maxY = card.clientHeight - noBtn.clientHeight - 30;
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+}
+
+function yesClicked() {
+    document.getElementById("msg").innerHTML =
+        "You just made me the happiest person alive 💞<br>I love you ❤️";
+    noBtn.style.display = "none";
+}
+</script>
+
+</body>
+</html>
